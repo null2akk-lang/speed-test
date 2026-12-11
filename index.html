@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Скорость интернета</title>
+<meta name="description" content="Минималистичный тест скорости интернета: пинг, джиттер, загрузка и отдача прямо в браузере.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">Speed</div>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="ru" aria-pressed="true">RU</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <h1 data-i="title">Насколько быстр ваш интернет</h1>
+  <p class="sub" data-i="sub">Один тест. Четыре показателя.</p>
+
+  <div class="gauge">
+    <svg viewBox="0 0 240 240" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffffff"/>
+          <stop offset="1" stop-color="#8e8e93"/>
+        </linearGradient>
+      </defs>
+      <circle class="track" cx="120" cy="120" r="110"/>
+      <circle class="bar" id="bar" cx="120" cy="120" r="110"/>
+    </svg>
+    <div class="center" aria-live="polite">
+      <div class="value" id="value">0</div>
+      <div class="unit" id="unit">Mbps</div>
+      <div class="phase" id="phase"></div>
+    </div>
+  </div>
+
+  <div class="go"><button id="go" data-i="start">Начать</button></div>
+  <div class="err" id="err" role="alert"></div>
+
+  <section class="stats">
+    <div class="stat" id="s-ping"><div><span class="n" id="n-ping">–</span><span class="u">ms</span></div><div class="l" data-i="ping">Пинг</div></div>
+    <div class="stat" id="s-jitter"><div><span class="n" id="n-jitter">–</span><span class="u">ms</span></div><div class="l" data-i="jitter">Джиттер</div></div>
+    <div class="stat" id="s-dl"><div><span class="n" id="n-dl">–</span><span class="u">Mbps</span></div><div class="l" data-i="dl">Загрузка</div></div>
+    <div class="stat" id="s-ul"><div><span class="n" id="n-ul">–</span><span class="u">Mbps</span></div><div class="l" data-i="ul">Отдача</div></div>
+  </section>
+
+  <section class="info">
+    <div class="row"><span data-i="ip">IP-адрес</span><span id="i-ip">–</span></div>
+    <div class="row"><span data-i="isp">Провайдер</span><span id="i-isp">–</span></div>
+    <div class="row"><span data-i="loc">Расположение</span><span id="i-loc">–</span></div>
+    <div class="row"><span data-i="srv">Сервер</span><span id="i-srv">–</span></div>
+  </section>
+
+  <div class="hist-head">
+    <h2 data-i="history">История</h2>
+    <button id="clear" data-i="clear">Очистить</button>
+  </div>
+  <ul class="hist" id="hist"></ul>
+
+  <footer data-i="note">Тест выполняется в браузере и даёт приблизительный результат. На него влияют Wi-Fi, VPN и нагрузка на устройство.</footer>
+</main>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
