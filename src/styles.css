@@ -104,6 +104,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .empty{padding:22px 18px;color:var(--muted);font-size:14px;text-align:center}
 
 footer{margin-top:40px;text-align:center;color:var(--muted);font-size:12px;line-height:1.5}
+.credit{margin-top:22px;text-align:center;font-size:11px;letter-spacing:.02em;color:rgba(134,134,139,.6)}
 
 @media (max-width:560px){
   .stats{grid-template-columns:repeat(2,1fr)}
